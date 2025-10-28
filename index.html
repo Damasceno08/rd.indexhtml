@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RD Calçados - Estilo que Simplifica</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome (Ícones) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+    <style>
+        /* --- VARIÁVEIS DE COR E FONTE (FÁCIL DE CUSTOMIZAR) --- */
+        :root {
+            --cor-primaria: #0d7377; /* Azul Marinho/Turquesa Escuro */
+            --cor-secundaria: #f5f5f5; /* Fundo Cinza Claro */
+            --cor-texto: #333;
+            --cor-texto-claro: #777;
+            --fonte-titulos: 'Montserrat', sans-serif;
+            --fonte-corpo: 'Open Sans', sans-serif;
+        }
+
+        /* --- ESTILOS GLOBAIS E RESET --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--fonte-corpo);
+            color: var(--cor-texto);
+            line-height: 1.6;
+            background-color: #fff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--fonte-titulos);
+            color: var(--cor-texto);
+            margin-bottom: 20px;
+        }
+
+        h2 { font-size: 2.2rem; text-align: center; }
+        h3 { font-size: 1.5rem; }
+
+        p { margin-bottom: 15px; }
+
+        a {
+            text-decoration: none;
+            color: var(--cor-primaria);
+            transition: color 0.3s ease;
+        }
+
+        a:hover { color: #0a5a5d; }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--cor-primaria);
+            color: #fff;
+            padding: 12px 28px;
+            border-radius: 5px;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: #0a5a5d;
+            transform: translateY(-3px);
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        /* --- HEADER --- */
+        .header-main {
+            background: #fff;
+            padding: 15px 0;
+            border-bottom: 1px solid #e0e0e0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--fonte-titulos);
+            font-size: 1.8rem;
+            color: var(--cor-texto);
+        }
+
+        .logo span { color: var(--cor-primaria); }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            font-weight: 600;
+            color: var(--cor-texto);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 20px;
+            font-size: 1.2rem;
+        }
+
+        .header-icons a { color: var(--cor-texto); }
+        .header-icons a:hover { color: var(--cor-primaria); }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') no-repeat center center/cover;
+            height: 90vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+            color: white
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+        }
+
+        .hero .btn {
+            background-color: transparent;
+            border: 2px solid #fff;
+        }
+
+        .hero .btn:hover {
+            background-color: #fff;
+            color: var(--cor-texto);
+        }
+
+        /* --- DIFERENCIAIS --- */
+        .diferenciais {
+            background-color: var(--cor-secundaria);
+        }
+
+        .diferenciais-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .diferencial-item i {
+            font-size: 3rem;
+            color: var(--cor-primaria);
+            margin-bottom: 15px;
+        }
+
+        .diferencial-item h3 { font-size: 1.2rem; }
+        .diferencial-item p { font-size: 0.95rem; color: var(--cor-texto-claro); }
+
+        /* --- CATEGORIAS --- */
+        .categorias-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            align-items: stretch; /* garante que todas as células tenham mesma altura */
+            align-content: start;
+        }
+
+        .categoria-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            cursor: pointer;
+            /* usa aspect-ratio em vez de altura fixa para um layout consistente e responsivo */
+            aspect-ratio: 4/3;
+            background: #f6f6f6;
+            display: flex;
+            align-items: stretch;
+        }
+
+        .categoria-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            display: block; /* evita espaçamento indesejado abaixo da imagem */
+        }
+
+        .categoria-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .categoria-card .overlay {
+            position: absolute;
+            inset: 0; /* top:0; right:0; bottom:0; left:0 */
+            background: rgba(13, 115, 119, 0.45); /* leve por padrão */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.25s ease, background 0.25s ease;
+        }
+
+        .categoria-card:hover .overlay {
+            opacity: 1;
+            background: rgba(13, 115, 119, 0.65);
+        }
+
+        .overlay h3 {
+            color: #fff;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            text-align: center;
+            padding: 0 10px;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.45);
+            margin: 0;
+        }
+
+        @media (max-width: 480px) {
+            .categorias-grid { gap: 12px; }
+            .categoria-card { aspect-ratio: 3/2; }
+            .overlay h3 { font-size: 1.2rem; }
+        }
+
+        /* --- PRODUTOS EM ALTA --- */
+        .produtos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .produto-card {
+            text-align: center;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+
+        .produto-card:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transform: translateY(-5px);
+        }
+
+        .produto-card img {
+            max-width: 100%;
+            height: 200px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        .produto-card h4 {
+            font-family: var(--fonte-corpo);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .produto-card .preco {
+            font-size: 1.3rem;
+            color: var(--cor-primaria);
+            font-weight: bold;
+        }
+
+        /* --- DEPOIMENTOS --- */
+        .depoimentos {
+            background-color: var(--cor-secundaria);
+        }
+
+        .depoimentos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .depoimento-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            font-style: italic;
+        }
+
+        .depoimento-card p {
+            margin-bottom: 20px;
+            color: var(--cor-texto-claro);
+        }
+
+        .depoimento-card h4 {
+            font-style: normal;
+            font-weight: 600;
+            color: var(--cor-primaria);
+        }
+
+        /* --- NEWSLETTER --- */
+        .newsletter {
+            background-color: var(--cor-primaria);
+            color: #fff;
+            text-align: center;
+        }
+
+        .newsletter h2, .newsletter p { color: #fff; }
+        .newsletter p { max-width: 500px; margin: 0 auto 30px auto; }
+
+        .newsletter-form {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-form input {
+            flex-grow: 1;
+            padding: 12px;
+            border: 1px solid #fff;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .newsletter-form .btn {
+            background-color: #fff;
+            color: var(--cor-primaria);
+        }
+        .newsletter-form .btn:hover { background-color: #f0f0f0; }
+
+        #mensagem-sucesso {
+            margin-top: 20px;
+            font-weight: bold;
+            display: none; /* Escondido por padrão */
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #222;
+            color: #aaa;
+            padding: 50px 0 20px 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            color: #fff;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section a {
+            color: #aaa;
+            font-weight: 400;
+        }
+        .footer-section a:hover { color: #fff; }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            font-size: 0.9rem;
+        }
+
+        .social-icons a {
+            color: #fff;
+            font-size: 1.5rem;
+            margin-right: 15px;
+        }
+        .social-icons a:hover { color: var(--cor-primaria); }
+
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 768px) {
+            .header-content nav, .header-icons {
+                display: none;
+            }
+
+            .header-content nav.active {
+                display: block;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #fff;
+                padding: 20px;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            }
+
+            .header-content nav.active ul {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero-content h1 { font-size: 2.5rem; }
+            .hero-content p { font-size: 1rem; }
+
+            h2 { font-size: 1.8rem; }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- ============ HEADER ============ -->
+    <header class="header-main">
+        <div class="container header-content">
+            <div class="logo">RD <span>Calçados</span></div>
+            <nav id="nav-menu">
+                <ul>
+                    <li><a href="#masculino">Masculino</a></li>
+                    <li><a href="#feminino">Feminino</a></li>
+                    <li><a href="#infantil">Infantil</a></li>
+                    <li><a href="#ofertas">Ofertas</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <a href="#"><i class="fas fa-search"></i></a>
+                <a href="#"><i class="fas fa-user"></i></a>
+                <a href="#"><i class="fas fa-shopping-bag"></i></a>
+            </div>
+            <button class="menu-toggle" id="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- ============ HERO SECTION ============ -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>O seu próximo passo está aqui.</h1>
+                <p>A coleção completa de calçados para todos os momentos. Qualidade e conforto que você sente.</p>
+                <a href="#produtos" class="btn">Ver Coleção</a>
+            </div>
+        </section>
+
+        <!-- ============ DIFERENCIAIS ============ -->
+        <section class="diferenciais">
+            <div class="container">
+                <div class="diferenciais-grid">
+                    <div class="diferencial-item">
+                        <i class="fas fa-truck"></i>
+                        <h3>Frete Grátis</h3>
+                        <p>Para todo o Brasil em compras acima de R$ 199.</p>
+                    </div>
+                    <div class="diferencial-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Qualidade Garantida</h3>
+                        <p>Materiais selecionados e acabamento impecável.</p>
+                    </div>
+                    <div class="diferencial-item">
+                        <i class="fas fa-exchange-alt"></i>
+                        <h3>Troca Fácil</h3>
+                        <p>Não gostou? Troque em até 30 dias, sem burocracia.</p>
+                    </div>
+                    <div class="diferencial-item">
+                        <i class="fas fa-credit-card"></i>
+                        <h3>Parcelamento</h3>
+                        <p>Em até 12x no cartão ou pague com Pix.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ CATEGORIAS ============ -->
+        <section class="categorias">
+            <div class="container">
+                <h2>Compre por Categoria</h2>
+                <div class="categorias-grid">
+                    <div class="categoria-card">
+                        <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1888&q=80" alt="Calçados Masculinos">
+                        <div class="overlay">
+                            <h3 id="masculino">Masculino</h3>
+                        </div>
+                    </div>
+                    <div class="categoria-card">
+                        <img src="https://images.unsplash.com/photo-1525342816329-b3c714da8818?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1887&q=80" alt="Calçados Femininos">
+                        <div class="overlay">
+                            <h3 id="feminino">Feminino</h3>
+                        </div>
+                    </div>
+                    <div class="categoria-card">
+                        <img src="https://images.unsplash.com/photo-1604165326157-8e7629a9c0b8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1887&q=80" alt="Calçados Infantis">
+                        <div class="overlay">
+                            <h3 id="infantil">Infantil</h3>
+                        </div>
+                    </div>
+                    <div class="categoria-card">
+                        <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1887&q=80" alt="Ofertas de Calçados">
+                        <div class="overlay">
+                            <h3 id="ofertas">Ofertas</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ PRODUTOS EM ALTA ============ -->
+        <section class="produtos" id="produtos">
+            <div class="container">
+                <h2>Mais Vendidos</h2>
+                <div class="produtos-grid">
+                    <div class="produto-card">
+                        <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1888&q=80" alt="Tênis Esportivo">
+                        <h4>Tênis RD Sport Pro</h4>
+                        <p class="preco">R$ 249,90</p>
+                        <a href="#" class="btn">Comprar</a>
+                    </div>
+                    <div class="produto-card">
+                        <img src="https://images.unsplash.com/photo-1525342816329-b3c714da8818?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1887&q=80" alt="Scarpin Feminino">
+                        <h4>Scarpin RD Elegance</h4>
+                        <p class="preco">R$ 189,90</p>
+                        <a href="#" class="btn">Comprar</a>
+                    </div>
+                    <div class="produto-card">
+                        <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1888&q=80" alt="Sapato Social Masculino">
+                        <h4>Sapato Social RD Classic</h4>
+                        <p class="preco">R$ 320,00</p>
+                        <a href="#" class="btn">Comprar</a>
+                    </div>
+                    <div class="produto-card">
+                        <img src="https://images.unsplash.com/photo-1525342816329-b3c714da8818?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1887&q=80" alt="Sandália Feminina">
+                        <h4>Sandália RD Summer</h4>
+                        <p class="preco">R$ 129,90</p>
+                        <a href="#" class="btn">Comprar</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ DEPOIMENTOS ============ -->
+        <section class="depoimentos">
+            <div class="container">
+                <h2>O que nossos clientes dizem</h2>
+                <div class="depoimentos-grid">
+                    <div class="depoimento-card">
+                        <p>"Sapato lindo e de ótima qualidade! A entrega foi super rápida. Com certeza voltarei a comprar."</p>
+                        <h4>- Ana Clara S., São Paulo</h4>
+                    </div>
+                    <div class="depoimento-card">
+                        <p>"Meu filho amou o tênis! Confortável e resistente, perfeito para a correria do dia a dia."</p>
+                        <h4>- Carlos M., Rio de Janeiro</h4>
+                    </div>
+                    <div class="depoimento-card">
+                        <p>"Finalmente encontrei uma loja com calçados bonitos e que servem direito nos meus pés. Recomendo!"</p>
+                        <h4>- Júlia P., Belo Horizonte</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ NEWSLETTER ============ -->
+        <section class="newsletter">
+            <div class="container">
+                <h2>Fique por dentro das novidades!</h2>
+                <p>Cadastre-se e ganhe 10% de desconto na sua primeira compra.</p>
+                <form class="newsletter-form" id="form-newsletter">
+                    <input type="email" placeholder="Digite seu melhor e-mail" required>
+                    <button type="submit" class="btn">Quero meu desconto!</button>
+                </form>
+                <p id="mensagem-sucesso">🎉 Cadastro realizado! Verifique seu e-mail para o cupom de desconto.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>RD Calçados</h3>
+                    <p>Estilo que simplifica. Qualidade que conforta.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Institucional</h3>
+                    <ul>
+                        <li><a href="#">Sobre Nós</a></li>
+                        <li><a href="#">Política de Troca</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                        <li><a href="#">Termos de Serviço</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Ajuda</h3>
+                    <ul>
+                        <li><a href="#">Fale Conosco</a></li>
+                        <li><a href="#">Como Comprar</a></li>
+                        <li><a href="#">Tamanho e Guia de Medidas</a></li>
+                        <li><a href="#">Rastrear Pedido</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Formas de Pagamento</h3>
+                    <p>Aceitamos as principais bandeiras de cartão, Pix e boleto bancário.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 RD Calçados. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- MENU HAMBÚRGUER PARA MOBILE ---
+        const menuToggle = document.getElementById('menu-toggle');
+        const navMenu = document.getElementById('nav-menu');
+
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            // Troca o ícone de hambúrguer para 'X'
+            const icon = menuToggle.querySelector('i');
+            if (icon.classList.contains('fa-bars')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // --- FORMULÁRIO DE NEWSLETTER ---
+        const formNewsletter = document.getElementById('form-newsletter');
+        const mensagemSucesso = document.getElementById('mensagem-sucesso');
+
+        formNewsletter.addEventListener('submit', (event) => {
+            event.preventDefault(); // Impede o envio real do formulário
+            
+            // Simula o envio e mostra a mensagem de sucesso
+            mensagemSucesso.style.display = 'block';
+            formNewsletter.reset(); // Limpa o campo do e-mail
+
+            // Opcional: esconder a mensagem após alguns segundos
+            setTimeout(() => {
+                mensagemSucesso.style.display = 'none';
+            }, 5000); // 5 segundos
+        });
+    </script>
+
+</body>
+</html>
